@@ -75,10 +75,10 @@ class BrewersFriendClient:
                 return result
         raise BrewfatherError("Brewer's Friend: too many recipes. Use a recipe ID.")
 
-    async def get(self, kind, source_id):
+    async def get(self, kind, source_id, *, kit=False):
         if not isinstance(source_id, str) or not re.fullmatch(r"[0-9]{1,30}", source_id):
             raise BrewfatherError("Brewer's Friend: invalid recipe ID.")
         recipes = parse_beerxml(await self.request(f"/{source_id}.xml"))
         if len(recipes) != 1:
             raise BrewfatherError("Brewer's Friend: unavailable or invalid response.")
-        return normalized_recipe(recipes[0])
+        return normalized_recipe(recipes[0], kit=True) if kit else normalized_recipe(recipes[0])

@@ -204,5 +204,14 @@
   "runtime.rounded_temp": "Schritt {index}: Temperatur von {original} °C auf {rounded} °C gerundet.",
   "runtime.manual_step": "Schritt {index} ({label}): manueller Nachguss; nicht an das Gerät übertragen.",
   "runtime.choose_roles": "Für jeden Quellschritt Rast oder manuellen Nachguss wählen.",
-  "runtime.review_expired": "Quellprüfung abgelaufen. Rezept erneut abrufen."
+  "runtime.review_expired": "Quellprüfung abgelaufen. Rezept erneut abrufen.",
+  "kit.program": "Einmaischen bei {mash} °C · Kochdauer {minutes} min",
+  "kit.ingredients": "{style} · {malts} Malze · {hops} Kochhopfengaben",
+  "kit.help": "Quelle öffnen, Rasten prüfen und das Rezept einzeln hinzufügen. Das Kit vergibt eine neue Rezept-ID. HBAC prüft anschließend das gespeicherte Rezept und die bisherige Rezeptliste.",
+  "kit.add": "Einzelnes Rezept zum Upgrade-Kit hinzufügen",
+  "kit.confirmed": "„{name}“ wurde zurückgelesen. Rezeptbestand von {before} auf {after}.",
+  "kit.submitting": "„{name}“ wird hinzugefügt.",
+  "kit.already_exists": "„{name}“ ist bereits auf dem Kit vorhanden.",
+  "kit.rejected": "Das Kit hat die Anlage von „{name}“ abgelehnt.",
+  "kit.outcome_unknown": "Die Anlage von „{name}“ konnte nicht bestätigt werden. Bitte den Rezeptbestand am Kit prüfen."
 }

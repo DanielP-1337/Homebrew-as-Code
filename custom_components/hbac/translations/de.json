@@ -219,6 +219,18 @@
           "name": "XML-Datei"
         }
       }
+    },
+    "add_single": {
+      "name": "Einzelnes Rezept zum Upgrade-Kit hinzufügen",
+      "description": "Einzelnes Rezept zum Upgrade-Kit hinzufügen",
+      "fields": {
+        "entry_id": {
+          "name": "HBAC"
+        },
+        "preview_id": {
+          "name": "Vorschau-ID"
+        }
+      }
     }
   },
   "exceptions": {

@@ -26,10 +26,16 @@ class UploadSensor(SensorEntity):
 
     @property
     def native_value(self):
+        if self.manager.kit_target:
+            result = (self.manager.single_receipt or {}).get("result", "idle")
+            return "unconfirmed" if result in ("already_exists", "rejected") else result
         return (self.manager.job or {}).get("result", "idle")
 
     @property
     def extra_state_attributes(self):
+        if self.manager.kit_target:
+            return {"entry_id": self.manager.entry.entry_id, "upload_mode": "single",
+                    **(self.manager.single_receipt or {})}
         job = self.manager.job or {}
         return {"entry_id": self.manager.entry.entry_id, "queued_recipes": len(self.manager.queue),
                 "job_id": job.get("job_id"), "written": job.get("written"),

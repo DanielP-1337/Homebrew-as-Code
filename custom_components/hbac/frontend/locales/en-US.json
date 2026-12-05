@@ -204,5 +204,14 @@
   "runtime.rounded_temp": "Step {index}: temperature rounded from {original} °C to {rounded} °C.",
   "runtime.manual_step": "Step {index} ({label}): manual sparge; not sent to the device.",
   "runtime.choose_roles": "Choose rest or manual sparge for every source step.",
-  "runtime.review_expired": "Source review expired. Fetch the recipe again."
+  "runtime.review_expired": "Source review expired. Fetch the recipe again.",
+  "kit.program": "Mash in at {mash} °C · Boil for {minutes} min",
+  "kit.ingredients": "{style} · {malts} malts · {hops} boil hop additions",
+  "kit.help": "Open a source, review the mash steps, and add one recipe. The kit assigns a new ID. HBAC then checks the saved recipe and the existing recipe list.",
+  "kit.add": "Add this recipe to the Upgrade-Kit",
+  "kit.confirmed": "“{name}” was read back. Recipe count went from {before} to {after}.",
+  "kit.submitting": "Adding “{name}”.",
+  "kit.already_exists": "“{name}” already exists on the kit.",
+  "kit.rejected": "The kit declined to create “{name}”.",
+  "kit.outcome_unknown": "Could not verify creation of “{name}”. Check the recipe list on the controller."
 }

@@ -20,6 +20,7 @@ from .beerxml import (
 )
 from .const import ACTIVE, BRIDGE_DOMAIN, DOMAIN
 from .converter import convert
+from .kit_recipe import kit_preview
 
 
 class Manager:
@@ -37,6 +38,8 @@ class Manager:
         self.brewersfriend = None
         self.imports = {}
         self.source_reviews = {}
+        self.kit_target = entry.data.get("kit_target", False)
+        self.single_receipt = None
 
     @property
     def signal(self):
@@ -47,12 +50,17 @@ class Manager:
         self.queue = data.get("queue", [])
         self.revision = data.get("revision", self.revision)
         self.job = data.get("job")
+        self.single_receipt = data.get("single_receipt")
+        if self.single_receipt and self.single_receipt.get("result") == "submitting":
+            self.single_receipt["result"] = "outcome_unknown"
+            await self.save()
         if self.job and self.job.get("result") == "submitting":
             self.job["result"] = "outcome_unknown"
             await self.save()
 
     async def save(self):
-        await self.store.async_save({"queue": self.queue, "revision": self.revision, "job": self.job})
+        await self.store.async_save({"queue": self.queue, "revision": self.revision, "job": self.job,
+                                     "single_receipt": self.single_receipt})
         self.notify()
 
     def notify(self):
@@ -61,6 +69,8 @@ class Manager:
     def state(self):
         queue = [{k: deepcopy(v) for k, v in item.items() if k != "source_recipe"} for item in self.queue]
         return {"entry_id": self.entry.entry_id, "queue": queue, "revision": self.revision,
+                "upload_mode": "single" if self.kit_target else "replace",
+                "single_receipt": deepcopy(self.single_receipt),
                 "job": deepcopy(self.job), "readiness": deepcopy(self.readiness), "error": self.error,
                 "sources": (["recipes", "batches"] if self.client else []) +
                            (["brewersfriend"] if self.brewersfriend else []) + ["beerxml_folder", "beerxml_upload"]}
@@ -93,6 +103,30 @@ class Manager:
                 raise
 
     async def _dispatch(self, action, data):
+        if self.kit_target and action in {"add", "remove", "move", "clear", "upload", "readiness", "status", "acknowledge_unknown"}:
+            raise HomeAssistantError("Dieses Upgrade-Kit unterstützt die Einzelanlage über add_single.")
+        if action == "add_single":
+            if not self.kit_target:
+                raise HomeAssistantError("Für die Einzelanlage ein lokales Upgrade-Kit auswählen.")
+            preview = self.previews.pop(data["preview_id"], None)
+            if not preview or "kit_record" not in preview:
+                raise HomeAssistantError("Vorschau abgelaufen. Rezept erneut prüfen.")
+            name = preview["kit_record"]["name"]
+            self.single_receipt = {"result": "submitting", "name": name}
+            await self.save()
+            try:
+                receipt = await self.bridge("add_kit_recipe", {"recipe": preview["kit_record"]})
+                if receipt.get("name") != name or receipt.get("result") not in (
+                    "confirmed", "already_exists", "rejected", "outcome_unknown"
+                ):
+                    raise HomeAssistantError("Ungültige Bestätigung vom Upgrade-Kit.")
+                self.single_receipt = receipt
+            except BaseException:
+                self.single_receipt["result"] = "outcome_unknown"
+                await asyncio.shield(self.save())
+                raise
+            await self.save()
+            return self.state()
         if action == "state":
             return self.state()
         if action in ("import_file", "open_file"):
@@ -139,7 +173,7 @@ class Manager:
                     stored_kind, records = self.imports[token]
                     if stored_kind != kind or not index.isdigit() or int(index) >= len(records):
                         raise ValueError
-                    source = normalized_recipe(records[int(index)])
+                    source = normalized_recipe(records[int(index)], kit=True) if self.kit_target else normalized_recipe(records[int(index)])
                 except (KeyError, IndexError, ValueError) as err:
                     if isinstance(err, ValueError) and str(err).startswith("BeerXML:"):
                         raise
@@ -148,7 +182,10 @@ class Manager:
                 client = self.brewersfriend if kind == "brewersfriend" else self.client
                 if client is None or kind not in ("recipes", "batches", "brewersfriend"):
                     raise ValueError("Recipe source is not configured.")
-                source = await client.get(kind, data["source_id"])
+                if self.kit_target and kind == "brewersfriend":
+                    source = await client.get(kind, data["source_id"], kit=True)
+                else:
+                    source = await client.get(kind, data["source_id"])
             if data.get("review_steps"):
                 recipe = source.get("recipe") if kind == "batches" else source
                 mash = recipe.get("mash") if isinstance(recipe, dict) else None
@@ -162,13 +199,16 @@ class Manager:
                 return {"source_token": token, "steps": [{"name": str(s.get("name") or i + 1),
                         "temperature": s.get("stepTemp"), "minutes": s.get("stepTime"),
                         "type": s.get("type"), "water_liters": s.get("infuseAmount")} for i, s in enumerate(steps)]}
-            preview = convert(source, "batches" if kind == "batches" else "recipes", data["source_id"], data.get("mash_in"), data.get("boil_temperature", 103), data.get("step_roles"))
+            if self.kit_target:
+                preview = kit_preview(source, kind, data["source_id"], data.get("mash_in"), data.get("step_roles"))
+            else:
+                preview = convert(source, "batches" if kind == "batches" else "recipes", data["source_id"], data.get("mash_in"), data.get("boil_temperature", 103), data.get("step_roles"))
             preview["source"]["kind"] = kind
             token = uuid4().hex
             self.previews[token] = preview
             while len(self.previews) > 20:
                 del self.previews[next(iter(self.previews))]
-            return {"preview_id": token, **{k: v for k, v in preview.items() if k != "source_recipe"}}
+            return {"preview_id": token, **{k: v for k, v in preview.items() if k not in ("source_recipe", "kit_record")}}
         if action in ("add", "remove", "move", "clear"):
             self.editable()
             if data["revision"] != self.revision:

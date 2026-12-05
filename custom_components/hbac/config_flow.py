@@ -67,6 +67,9 @@ class HbacConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             self._abort_if_unique_id_configured()
             errors = await self.validate(user_input)
             if not errors:
+                target = self.hass.config_entries.async_get_entry(user_input["bridge_entry_id"])
+                if target and target.domain == BRIDGE_DOMAIN and target.data.get("transport") == "upgrade_kit":
+                    user_input = {**user_input, "kit_target": True}
                 return self.async_create_entry(title="HBAC · " + entries[user_input["bridge_entry_id"]], data=user_input)
         return self.async_show_form(step_id="user", errors=errors, data_schema=vol.Schema({
             **self.fields(user_input), vol.Required("bridge_entry_id"): vol.In(entries),

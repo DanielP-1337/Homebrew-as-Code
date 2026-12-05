@@ -204,5 +204,14 @@
   "runtime.rounded_temp": "Krok {index}: temperatura zaokrąglona z {original} °C do {rounded} °C.",
   "runtime.manual_step": "Krok {index} ({label}): wysładzanie ręczne; nie wysłano do urządzenia.",
   "runtime.choose_roles": "Wybierz przerwę lub ręczne wysładzanie dla każdego kroku.",
-  "runtime.review_expired": "Przegląd wygasł. Wczytaj recepturę ponownie."
+  "runtime.review_expired": "Przegląd wygasł. Wczytaj recepturę ponownie.",
+  "kit.program": "Zacieranie od {mash} °C · Gotowanie przez {minutes} min",
+  "kit.ingredients": "{style} · Liczba słodów: {malts} · Liczba dawek chmielu podczas gotowania: {hops}",
+  "kit.help": "Otwórz recepturę źródłową, sprawdź przerwy zacierania i dodaj recepturę. Sterownik nada jej nowy identyfikator. HBAC sprawdzi zapisaną recepturę i listę istniejących receptur.",
+  "kit.add": "Dodaj tę recepturę do nowego sterownika",
+  "kit.confirmed": "Odczytano recepturę „{name}” ze sterownika. Liczba receptur zmieniła się z {before} na {after}.",
+  "kit.submitting": "Trwa dodawanie receptury „{name}”.",
+  "kit.already_exists": "Receptura „{name}” jest już w sterowniku.",
+  "kit.rejected": "Sterownik odrzucił próbę utworzenia receptury „{name}”.",
+  "kit.outcome_unknown": "Nie udało się potwierdzić utworzenia receptury „{name}”. Sprawdź listę receptur w sterowniku."
 }

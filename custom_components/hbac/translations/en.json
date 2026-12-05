@@ -219,6 +219,18 @@
           "name": "XML file"
         }
       }
+    },
+    "add_single": {
+      "name": "Add this recipe to the Upgrade-Kit",
+      "description": "Add this recipe to the Upgrade-Kit",
+      "fields": {
+        "entry_id": {
+          "name": "HBAC"
+        },
+        "preview_id": {
+          "name": "Preview ID"
+        }
+      }
     }
   },
   "exceptions": {
