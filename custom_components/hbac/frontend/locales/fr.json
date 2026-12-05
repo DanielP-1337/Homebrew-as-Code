@@ -204,5 +204,14 @@
   "runtime.rounded_temp": "Étape {index} : température arrondie de {original} °C à {rounded} °C.",
   "runtime.manual_step": "Étape {index} ({label}) : rinçage manuel ; non envoyé à l’appareil.",
   "runtime.choose_roles": "Choisissez palier ou rinçage manuel pour chaque étape.",
-  "runtime.review_expired": "Vérification source expirée. Rechargez la recette."
+  "runtime.review_expired": "Vérification source expirée. Rechargez la recette.",
+  "kit.program": "Empâtage à {mash} °C · Ébullition de {minutes} min",
+  "kit.ingredients": "{style} · {malts} malts · {hops} ajouts de houblon à l’ébullition",
+  "kit.help": "Ouvrez une recette source, vérifiez les paliers d’empâtage et ajoutez la recette. Le kit lui attribue un nouvel identifiant. HBAC vérifie la recette enregistrée et la liste des recettes existantes.",
+  "kit.add": "Ajouter cette recette au kit de mise à niveau",
+  "kit.confirmed": "La recette « {name} » a été relue sur le kit. Le nombre de recettes est passé de {before} à {after}.",
+  "kit.submitting": "Ajout de « {name} ».",
+  "kit.already_exists": "La recette « {name} » existe déjà sur le kit.",
+  "kit.rejected": "Le kit a refusé la création de « {name} ».",
+  "kit.outcome_unknown": "La création de « {name} » n’a pas pu être vérifiée. Consultez la liste des recettes sur le contrôleur."
 }

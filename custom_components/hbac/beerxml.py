@@ -29,7 +29,7 @@ def parse_beerxml(raw):
     return recipes
 
 
-def normalized_recipe(node):
+def normalized_recipe(node, *, kit=False):
     def text(parent, key, required=True):
         elements = parent.findall(key)
         if len(elements) > 1 or (required and (not elements or not (elements[0].text or "").strip())):
@@ -74,8 +74,42 @@ def normalized_recipe(node):
         version(hop)
         hops.append({"name": text(hop, "NAME"), "use": text(hop, "USE"),
                      "time": number(hop, "TIME"), "timeUnit": "min"})
-    return {"name": text(node, "NAME"), "boilTime": number(node, "BOIL_TIME"),
-            "mash": {"steps": steps}, "hops": hops}
+    recipe = {"name": text(node, "NAME"), "boilTime": number(node, "BOIL_TIME"),
+              "mash": {"steps": steps}, "hops": hops}
+    if kit:
+        for item, hop in zip(hops, node.findall("./HOPS/HOP")):
+            item["amount"] = (number(hop, "AMOUNT", False) or 0) * 1000  # BeerXML kg -> device g
+            item["alpha"] = number(hop, "ALPHA", False)
+        malts = []
+        for malt in node.findall("./FERMENTABLES/FERMENTABLE"):
+            color = number(malt, "COLOR", False) or 0
+            malts.append({"name": text(malt, "NAME"), "type": text(malt, "TYPE", False),
+                          "amount": number(malt, "AMOUNT"),
+                          "colorEbc": round(max(0, 2.65 * color - 1.2), 1) if color else 0})
+        recipe.update(style=node.findtext("STYLE/NAME"), notes=text(node, "NOTES", False),
+                      batchSize=number(node, "BATCH_SIZE", False), fermentables=malts,
+                      yeasts=[])
+        for yeast in node.findall("./YEASTS/YEAST"):
+            quantity = number(yeast, "AMOUNT", False)
+            grams = quantity * 1000 if quantity is not None and (yeast.findtext("AMOUNT_IS_WEIGHT") or "").upper() == "TRUE" else None
+            recipe["yeasts"].append({"name": text(yeast, "NAME"), "kit_grams": grams})
+        phases = []
+        for stage in ("PRIMARY", "SECONDARY", "TERTIARY"):
+            days = number(node, stage+"_AGE", False)
+            temp = number(node, stage+"_TEMP", False)
+            if days and temp is not None:
+                phases.append({"temperature": temp, "duration": days * 24})
+        recipe["kit_fermentation"] = phases
+        days = number(node, "AGE", False)
+        temp = number(node, "AGE_TEMP", False)
+        if days and temp is not None:
+            recipe["kit_maturation"] = [{"temperature": temp, "duration": days, "pressure": 0}]
+        sg = number(node, "EST_OG", False) or number(node, "OG", False)
+        if sg and 1 <= sg <= 1.3:
+            recipe["kit_plato"] = round(-616.868 + 1111.14 * sg - 630.272 * sg**2 + 135.997 * sg**3, 1)
+        recipe["kit_water"] = {"mash": sum(s.get("infuseAmount") or 0 for s in steps
+                                           if s.get("type") == "Infusion")}
+    return recipe
 
 
 def import_directory(hass, configured=None):

@@ -204,5 +204,14 @@
   "runtime.rounded_temp": "Etapa {index}: temperatura arredondada de {original} °C para {rounded} °C.",
   "runtime.manual_step": "Etapa {index} ({label}): lavagem manual; não enviada ao equipamento.",
   "runtime.choose_roles": "Escolha rampa ou lavagem manual para cada etapa.",
-  "runtime.review_expired": "Revisão expirada. Carregue a receita novamente."
+  "runtime.review_expired": "Revisão expirada. Carregue a receita novamente.",
+  "kit.program": "Empastagem a {mash} °C · Fervura de {minutes} min",
+  "kit.ingredients": "{style} · {malts} maltes · {hops} adições de lúpulo na fervura",
+  "kit.help": "Abra uma receita de origem, reveja as etapas de mosturação e adicione a receita. O kit atribui um novo ID. O HBAC verifica a receita guardada e a lista de receitas existentes.",
+  "kit.add": "Adicionar esta receita ao kit de atualização",
+  "kit.confirmed": "A receita «{name}» foi lida no kit. O número de receitas passou de {before} para {after}.",
+  "kit.submitting": "A adicionar «{name}».",
+  "kit.already_exists": "A receita «{name}» já existe no kit.",
+  "kit.rejected": "O kit recusou a criação de «{name}».",
+  "kit.outcome_unknown": "Não foi possível verificar a criação de «{name}». Consulte a lista de receitas no controlador."
 }

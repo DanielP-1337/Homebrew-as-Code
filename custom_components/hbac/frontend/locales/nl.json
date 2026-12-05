@@ -204,5 +204,14 @@
   "runtime.rounded_temp": "Stap {index}: temperatuur afgerond van {original} °C naar {rounded} °C.",
   "runtime.manual_step": "Stap {index} ({label}): handmatig spoelen; niet naar het apparaat gestuurd.",
   "runtime.choose_roles": "Kies voor elke stap rust of handmatig spoelen.",
-  "runtime.review_expired": "Broncontrole verlopen. Haal het recept opnieuw op."
+  "runtime.review_expired": "Broncontrole verlopen. Haal het recept opnieuw op.",
+  "kit.program": "Inmaischen bij {mash} °C · {minutes} min koken",
+  "kit.ingredients": "{style} · {malts} moutsoorten · {hops} hopgiften tijdens het koken",
+  "kit.help": "Open een bronrecept, controleer de maischstappen en voeg het recept toe. De kit kent een nieuwe ID toe. HBAC controleert het opgeslagen recept en de lijst met bestaande recepten.",
+  "kit.add": "Dit recept aan de upgradekit toevoegen",
+  "kit.confirmed": "‘{name}’ is teruggelezen. Het aantal recepten ging van {before} naar {after}.",
+  "kit.submitting": "‘{name}’ wordt toegevoegd.",
+  "kit.already_exists": "‘{name}’ staat al op de kit.",
+  "kit.rejected": "De kit heeft het aanmaken van ‘{name}’ geweigerd.",
+  "kit.outcome_unknown": "Het aanmaken van ‘{name}’ kon niet worden bevestigd. Controleer de receptenlijst op de regelaar."
 }

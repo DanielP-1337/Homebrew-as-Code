@@ -204,5 +204,14 @@
   "runtime.rounded_temp": "Passaggio {index}: temperatura arrotondata da {original} °C a {rounded} °C.",
   "runtime.manual_step": "Passaggio {index} ({label}): risciacquo manuale; non inviato al dispositivo.",
   "runtime.choose_roles": "Scegli sosta o risciacquo manuale per ogni passaggio.",
-  "runtime.review_expired": "Verifica scaduta. Ricarica la ricetta."
+  "runtime.review_expired": "Verifica scaduta. Ricarica la ricetta.",
+  "kit.program": "Impasto a {mash} °C · Bollitura di {minutes} min",
+  "kit.ingredients": "{style} · {malts} malti · {hops} aggiunte di luppolo in bollitura",
+  "kit.help": "Apri una ricetta di origine, controlla le soste di ammostamento e aggiungi la ricetta. Il kit le assegna un nuovo ID. HBAC verifica la ricetta salvata e l’elenco delle ricette esistenti.",
+  "kit.add": "Aggiungi questa ricetta al kit di aggiornamento",
+  "kit.confirmed": "La ricetta «{name}» è stata riletta dal kit. Il numero di ricette è passato da {before} a {after}.",
+  "kit.submitting": "Aggiunta di «{name}» in corso.",
+  "kit.already_exists": "La ricetta «{name}» è già presente sul kit.",
+  "kit.rejected": "Il kit ha rifiutato la creazione di «{name}».",
+  "kit.outcome_unknown": "Impossibile verificare la creazione di «{name}». Controlla l’elenco delle ricette sul controller."
 }

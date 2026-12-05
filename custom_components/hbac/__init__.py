@@ -29,6 +29,7 @@ SCHEMAS = {
     "import_file": {vol.Required("content"): vol.All(str, vol.Length(max=700000))},
     "open_file": {vol.Required("filename"): str},
     "add": {vol.Required("preview_id"): str, vol.Required("revision"): str},
+    "add_single": {vol.Required("preview_id"): str},
     "remove": {vol.Required("index"): INDEX, vol.Required("revision"): str},
     "move": {vol.Required("index"): INDEX, vol.Required("target"): INDEX, vol.Required("revision"): str},
     "clear": {vol.Required("revision"): str},
