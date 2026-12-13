@@ -1,9 +1,6 @@
-# Recipe sources in HBAC 0.5.0-beta.3
+# Recipe sources in HBAC 1.0.0
 
-All sources use the same review queue, conversion rules and explicit replace-all
-confirmation. Mix sources in one list of up to nine device programs. Importing or
-previewing never sends a program to the device. Existing 0.4.0 configuration, stored
-queue and upload-job tracking remain compatible.
+Review the imported recipe before transferring it. For a classic Braumeister, combine up to nine programs from different sources and confirm replacement of all recipe slots. For a touchscreen Upgrade Kit, add one reviewed recipe at a time through the local Speidel action. Importing and previewing leave device recipes unchanged.
 
 ## Configure providers
 
@@ -26,12 +23,12 @@ HBAC uses read-only requests with `X-API-KEY`:
 
 Choose **Brewer’s Friend** in the card, load the list or enter a numeric recipe ID,
 then create a preview. The XML endpoint feeds the same parser used by local files.
-Only recipes are supported in this beta, not Brewer’s Friend brew sessions.
+The Brewer’s Friend importer reads recipes. Brew sessions are outside its scope.
 Pagination is bounded at 10,000 recipes; direct IDs remain usable for larger lists.
 HTTP redirects are not followed with credentials. Authentication failures, HTTP
 errors, rate limiting and invalid responses produce errors without exposing the key.
 A live empty-account check confirmed that the collection endpoint returns HTTP 404
-with `{"message":"not-found","detail":"no recipes found"}`. Beta 2 treats only this
+with `{"message":"not-found","detail":"no recipes found"}`. HBAC treats only this
 exact collection response as an empty list, including during setup. Other 404s and
 recipe-detail failures remain errors. The user subsequently confirmed successful conversion and upload from a populated
 account with 0.5.0-beta.3. Southern Tier is shown in HA and MySpeidel with the
@@ -125,13 +122,11 @@ Use [hbac-demo.xml](examples/beerxml/hbac-demo.xml) with either import method.
 It is synthetic test data, not a complete brewing recipe. Expected program:
 `HBAC XML Demo`, mash-in 63 °C, rests 63 °C/40 min and 78 °C/10 min, boil 60 min
 at the default 103 °C, hop alarms at 60 and 15 minutes remaining.
-Stop after preview if you only want to test importing. A device upload still
-requires explicitly confirming replacement of every recipe slot.
+Stop after preview to test the import without sending a recipe to a device.
 
 ## Upgrade
 
-Install 0.5.0-beta.3, restart HA, update the existing JavaScript-module resource to
-`/hbac/hbac-card.js?v=0.5.0-beta.3` and reload the browser. Existing card YAML remains
-valid. Use [dashboard/hbac-test.yaml](dashboard/hbac-test.yaml) for a new dashboard.
-The Speidel integration and Bridge must include the generic recipe-upload actions
-from merged upstream PR #30; merging a PR does not update installed components.
+Install v1.0.0, restart Home Assistant Core, update the existing JavaScript module to
+`/hbac/hbac-card.js?v=1.0.0`, and reload the browser. Existing card YAML remains
+valid. See [the installation guide](README.md#install-or-update) for controller requirements and
+[dashboard/hbac-test.yaml](dashboard/hbac-test.yaml) for a sample dashboard.

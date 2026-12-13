@@ -1,3 +1,9 @@
+# HBAC 1.0.0 verification
+
+This release combines the classic slot list with the [local touchscreen Upgrade Kit workflow](https://github.com/DanielP-1337/Homebrew-as-Code/pull/1). A prior physical test on firmware `2.0.4-rc.0` added one recipe and verified that the other recipes were retained. The classic transfer tests are recorded below.
+
+The release checks use synthetic data for conversion, dashboard interactions, and Home Assistant services. The kit tests check that a reviewed preview can be used once, that it goes to the selected kit, and that classic list replacement is rejected for a kit. The localization checks cover 215 keys in eight languages. No hardware recipe write is needed to verify the upgrade.
+
 # HBAC 0.5.0-beta.3 – optional BeerXML numbers, 2026-11-16
 
 Two user-selected Brewer’s Friend recipes failed with `invalid number in INFUSE_AMOUNT`.

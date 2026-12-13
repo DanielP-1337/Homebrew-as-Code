@@ -1,31 +1,27 @@
-# HBAC 0.5.0-beta.3 – Rezeptquellen in Home Assistant
+# HBAC 1.0.0 – Rezeptquellen in Home Assistant
 
-Neu: Die gesamte Bedienkarte und Anleitung sind in acht Sprachen verfügbar:
-Englisch (en-US), Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch,
-Polnisch und Niederländisch. Die Karte folgt der HA-Benutzersprache;
-fehlende Texte fallen auf en-US zurück. [Weitere Sprachen hinzufügen](I18N.md).
+HBAC übernimmt Rezepte aus Brewfather, Brewer’s Friend und BeerXML. Die Bedienkarte und die Hilfe folgen der Profilsprache von Home Assistant. Sie unterstützen Deutsch, Englisch (USA), Französisch, Spanisch, Italienisch, Portugiesisch, Polnisch und Niederländisch. [Weitere Sprachen hinzufügen](I18N.md)
 
-## Update von 0.4.0
+## Update auf 1.0.0
 
-1. Im Marketplace die Vorabversion **v0.5.0-beta.3** installieren und HA neu starten.
-2. Die vorhandene Dashboard-Ressource auf
-   `/hbac/hbac-card.js?v=0.5.0-beta.3` ändern (nicht doppelt hinzufügen).
-3. Den Browser neu laden. Bedienkarte und eingeklappte Anleitung sind automatisch
-   lokalisiert; die gespeicherte Upload-Liste und der Auftrag bleiben erhalten.
-4. Für die separate Hilfeansicht die bisherigen deutschen Markdown-Karten durch
-   `type: custom:hbac-help-card` ersetzen. Ein vollständiges Dashboard liegt unter
-   [dashboard/hbac-test.yaml](dashboard/hbac-test.yaml).
+1. Eine laufende Übertragung abschließen lassen und die HA-Konfiguration sichern.
+2. Unter **Einstellungen → Updates** bei **HBAC – Brewfather to Braumeister** das Release **v1.0.0** wählen. Anschließend Home Assistant Core neu starten.
+3. Unter **Einstellungen → Dashboards → Ressourcen** die vorhandene JavaScript-Modul-Ressource auf `/hbac/hbac-card.js?v=1.0.0` ändern. Ein Eintrag genügt.
+4. Den Browser neu laden und die Zuordnung zum Braumeister sowie die gespeicherte Liste prüfen. Bestehende HBAC-Einträge und Karten bleiben erhalten. Ein Beispiel für Bedienkarte und Hilfe steht in [dashboard/hbac-test.yaml](dashboard/hbac-test.yaml).
+
+## Zwei Arten der Übertragung
+
+- **Klassischer Braumeister** – HBAC überträgt nach Bestätigung eine Liste mit bis zu neun Rezepten über die Bridge. Dabei ersetzt die Liste alle Rezeptplätze auf dem gewählten Gerät.
+- **Touchscreen-Upgrade-Kit** – HBAC fügt ein einzelnes geprüftes Rezept hinzu. Die Speidel-Integration muss dazu die Aktion `speidel_braumeister.add_kit_recipe` bereitstellen. Lege für das lokale Upgrade-Kit einen eigenen HBAC-Eintrag an und verwende dessen `entry_id` in der Karte. Nach der Vorschau wählst du **Einzelnes Rezept zum Upgrade-Kit hinzufügen**. Die Rückmeldung zeigt die Anzahl der Rezepte vor und nach der Übertragung.
+
+Ein Import oder eine Vorschau ändert keine Rezepte am Gerät. Bleibt die Bestätigung aus, prüfe zuerst die Rezeptliste am Gerät.
 
 Optional pro Bedien- oder Hilfekarte `language: nl` setzen, um die Profil-Sprache
 zu übersteuern. Eigene JSON-Dateien unter `/config/www/hbac/locales/` ergänzen;
 Details stehen in [I18N.md](I18N.md).
 
-Neue eigene HA-Integration mit Dashboard-Karte: Rezepte oder angepasste Batch-Rezepte
-aus Brewfather abrufen, Geräteprogramm prüfen, bis zu neun Plätze zusammenstellen,
-über die Braumeister-Bridge hochladen und den zugehörigen Auftrag verfolgen.
-Die bisherigen HBAC-CLI-Exporte bleiben verfügbar.
 
-## Neue Quellen in 0.5.0
+## Rezeptquellen
 
 In der HBAC-Integration **Neu konfigurieren** öffnen, um den optionalen
 Brewer’s-Friend-API-Schlüssel zu ergänzen. Brewfather-Zugangsdaten können bestehen
@@ -47,12 +43,13 @@ Weitere Details und Testdateien: [SOURCES.md](SOURCES.md).
 
 Nach dem Abruf je Schritt **Maischerast am Gerät** oder **Manueller Nachguss** wählen.
 Bei Schritten namens Sparge/Nachguss ist eine ausdrückliche Auswahl erforderlich.
-Dann **Programmvorschau erstellen** drücken. Temperaturen werden auf ganze °C
-kaufmännisch gerundet und jede Änderung wird angezeigt. Manuell markierte Schritte
-werden mit Hinweis ausgelassen; sie müssen separat ausgeführt werden. Änderungen
-an der Auswahl verwerfen die Vorschau, nicht die schon gespeicherte Upload-Liste.
+Dann **Programmvorschau erstellen** drücken. Beim klassischen Braumeister rundet
+HBAC Temperaturen kaufmännisch auf ganze °C und zeigt jede Änderung an.
+Manuell markierte Schritte werden mit Hinweis ausgelassen. Diese Schritte musst
+du separat ausführen. Änderungen an der Auswahl verwerfen die Vorschau.
+Die gespeicherte Upload-Liste bleibt erhalten.
 
-## Voraussetzungen
+## Voraussetzungen für den klassischen Braumeister
 
 - Home Assistant mit Custom-Integration-Unterstützung; Tests mit HA 2026.2.3.
 - Speidel-Braumeister-Integration und Bridge mit den drei Aktionen aus
@@ -67,14 +64,11 @@ an der Auswahl verwerfen die Vorschau, nicht die schon gespeicherte Upload-Liste
 
 ## Installation
 
-### Über HACS (Beta)
+### Über den Marketplace
 
-In HACS über das Drei-Punkte-Menü **Benutzerdefinierte Repositories** öffnen:
-`https://github.com/DanielP-1337/Homebrew-as-Code` hinzufügen, Typ **Integration**.
-**HBAC – Recipes to Braumeister** öffnen, Beta-/Vorabversionen anzeigen lassen
-und **v0.5.0-beta.3** herunterladen. Bei einem Update HA neu starten; bei einer
-Erstinstallation im Marketplace auf HA 2026.11+ nur, wenn HA dazu auffordert. Mit Schritt 3 unten
-fortfahren. Die Dashboard-Ressource wird separat wie in Schritt 4 eingerichtet.
+In Home Assistant ab 2026.11 unter **Einstellungen → Marketplace** die Option **Über Link hinzufügen** wählen. Die Adresse `https://github.com/DanielP-1337/Homebrew-as-Code` eintragen und bei Bedarf **Integration** als Typ auswählen. Bei älteren Installationen mit HACS dieselbe Adresse unter **Benutzerdefinierte Repositories** eintragen.
+
+**HBAC – Brewfather to Braumeister v1.0.0** installieren. Bei einer Erstinstallation Home Assistant neu starten, falls das System dazu auffordert. Dann mit Schritt 3 der folgenden Anleitung fortfahren.
 
 ### Manuelle ZIP-Installation
 
@@ -82,10 +76,10 @@ fortfahren. Die Dashboard-Ressource wird separat wie in Schritt 4 eingerichtet.
    `/config/custom_components/hbac/manifest.json` existieren.
 2. Home Assistant neu starten.
 3. **Einstellungen → Geräte & Dienste → Integration hinzufügen → HBAC** öffnen.
-   Brewfather-Zugang eingeben und den bereits eingerichteten Braumeister auswählen.
+   Den eingerichteten Braumeister auswählen und bei Bedarf die Zugangsdaten der Rezeptquelle eingeben.
 4. Unter **Einstellungen → Dashboards → Ressourcen** folgende JavaScript-Modul-Ressource
    hinzufügen (ggf. erweiterten Modus im Benutzerprofil einschalten):
-   `/hbac/hbac-card.js?v=0.5.0-beta.3`
+   `/hbac/hbac-card.js?v=1.0.0`
 5. Dashboard bearbeiten, manuelle Karte hinzufügen:
 
 ```yaml
@@ -104,7 +98,7 @@ Sie ist **nicht** die Konfigurations-ID der Speidel-Integration.
 Zugangsdaten können über das Drei-Punkte-Menü der Integration neu konfiguriert werden.
 Die Karte benötigt weder Brewfather-Key noch HA-Zugriffstoken.
 
-## Bedienung
+## Bedienung am klassischen Braumeister
 
 1. Quelle **Rezepte** oder **Batches** wählen und Liste laden. Alternativ eine
    bekannte Brewfather-ID direkt eingeben. Der Katalog lädt alle Seiten (50 Einträge
@@ -125,7 +119,7 @@ Die Karte benötigt weder Brewfather-Key noch HA-Zugriffstoken.
    zwei Sekunden für bis zu drei Minuten ab. Anschließend ist die manuelle
    Statusabfrage weiterhin möglich.
 
-**Jeder Upload ersetzt die komplette Geräterezeptliste.** Die Liste kann mit
+**Beim klassischen Braumeister ersetzt jeder Upload die komplette Geräterezeptliste.** Die Liste kann mit
 weniger als neun Rezepten hochgeladen werden; übrige alte Rezepte bleiben nicht erhalten.
 Kein Brauprogramm wird automatisch gestartet.
 

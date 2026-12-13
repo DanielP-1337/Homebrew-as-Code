@@ -1,19 +1,26 @@
 # Homebrew-as-Code
 
-## HBAC 0.5.0-beta.3 – Home Assistant / Marketplace
+## HBAC 1.0.0 for Home Assistant
 
-The interface and built-in guide now follow your HA language: English (en-US
-fallback), German, French, Spanish, Italian, Portuguese, Polish and Dutch.
-Add more languages with JSON files. [Translation guide](I18N.md) ·
-[Localized test dashboard](dashboard/hbac-test.yaml)
+[HBAC v1.0.0](https://github.com/DanielP-1337/Homebrew-as-Code/releases/tag/v1.0.0) is the first stable release of the Home Assistant integration and dashboard cards. Import recipes from Brewfather, Brewer’s Friend, or BeerXML. Review the mash steps, temperatures, and warnings before choosing a transfer. BeerXML works without a cloud account.
 
-Fetch Brewfather recipes/batch snapshots or Brewer’s Friend recipes through REST,
-or import BeerXML using a browser file upload or an HA handoff folder. Review the
-converted Braumeister program before sending it to the selected controller.
-Cloud accounts are optional. The touchscreen Upgrade Kit supports adding one
-recipe at a time. The classic Braumeister supports uploading a list of up to nine
-slots through the Bridge.
-[New source setup and BeerXML limits](SOURCES.md).
+| Target | What happens when you transfer a recipe | Required integration |
+| --- | --- | --- |
+| Classic Braumeister | Build a list of up to nine recipes. A confirmed upload **replaces all recipe slots** on that controller. | Speidel Braumeister and a Bridge with the [recipe upload actions](https://github.com/omphteliba/ha-speidel-braumeister/pull/30) |
+| Touchscreen Upgrade Kit | Add one reviewed recipe. The controller assigns a new ID and the integration checks the saved recipe and the existing list. | Speidel Braumeister with the local `add_kit_recipe` action |
+
+Importing or previewing a recipe leaves the controller unchanged. If a transfer is unconfirmed, check the recipes on the device before trying again.
+
+### Install or update
+
+1. In Home Assistant 2026.11 or later, open **Settings → Marketplace**. For a new installation, select **Add from link** and enter `https://github.com/DanielP-1337/Homebrew-as-Code`. Choose **Integration** if prompted. Older HACS installations can use **Custom repositories**.
+2. Install **HBAC – Brewfather to Braumeister v1.0.0**. If upgrading, back up your HA configuration first, wait for any active transfers to finish, and restart Home Assistant Core after the update.
+3. For a new setup, open **Settings → Devices & services → Add integration** and search for **HBAC**. It appears as **HBAC – Recipes to Braumeister**. Existing users can keep their entries, queues, and dashboard YAML.
+4. Under **Settings → Dashboards → Resources**, set the JavaScript module URL to `/hbac/hbac-card.js?v=1.0.0`. Edit the existing resource if present. Reload the browser and verify the selected controller and queue before uploading.
+
+The operating card and help card follow the Home Assistant profile language. They support US English, German, French, Spanish, Italian, Portuguese, Polish, and Dutch.
+
+[German setup guide](HBAC-HA.de.md) · [Recipe sources and limits](SOURCES.md) · [Sample dashboard](dashboard/hbac-test.yaml) · [Translation guide](I18N.md) · [Validation record](VALIDATION-HA.md)
 
 ### Add one recipe to a touchscreen Upgrade Kit
 
@@ -23,24 +30,13 @@ slots through the Bridge.
 
 The kit assigns a new ID. HBAC reports a duplicate name as already present. If the result is uncertain, check **My recipes** on the controller before trying again. A physical controller running firmware **2.0.4-rc.0** accepted one recipe through this workflow and retained its existing recipes.
 
-**Test beta:** Add `https://github.com/DanielP-1337/Homebrew-as-Code` in HACS under
-**Custom repositories → Integration**, enable beta versions and download
-**v0.5.0-beta.3**. After updating, restart Home Assistant. New installations with
-UI setup can load immediately in Marketplace on HA 2026.11 or later.
-Add the **HBAC** integration under Devices & services.
+### Home Assistant compatibility
 
-[Installation and dashboard setup (Deutsch)](HBAC-HA.de.md) ·
-[Validation and limitations](VALIDATION-HA.md)
+HBAC 1.x maintains the existing configuration entries, `custom:hbac-card`, `custom:hbac-help-card`, and the documented [Home Assistant actions](custom_components/hbac/services.yaml). Incompatible changes to this interface require a new major release. The experimental MySpeidel cloud tools in this repository have a separate scope.
 
-The classic slot-list workflow requires the matching Speidel integration and Bridge
-with PR #30 actions. Uploading a slot list replaces all device recipes on that
-controller. A user-operated Beta 1 test successfully
-transferred two Brewfather recipes with matching content readback. The 0.4.0-beta.2 localization was subsequently accepted in the live HA dashboard.
-The user also confirmed local BeerXML upload and, with 0.5.0-beta.3, successful
-Brewer’s Friend conversion/upload. Southern Tier is visible in HA and MySpeidel
-with the expected mash-in temperature and rest. See the validation record for scope. PR #30 has been merged upstream; install
-Speidel integration and Bridge versions containing its actions.
+Use the HBAC `entry_id` when multiple targets are configured. The classic workflow uses a reviewed list and its revision. The Upgrade Kit uses a single-use preview ID with `hbac.add_single`. The two workflows stay separate.
 
+## Project overview
 
 Version-controlled homebrewing recipes, water chemistry,
 batch tracking, and experimental MySpeidel Cloud integrations.
