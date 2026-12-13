@@ -178,3 +178,18 @@ open_file:
       name: XML file
   name: Read selected file
   description: Read selected file
+add_single:
+  name: Add this recipe to the Upgrade-Kit
+  description: Add this recipe to the Upgrade-Kit
+  fields:
+    entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: hbac
+      name: HBAC
+    preview_id:
+      required: true
+      selector:
+        text: {}
+      name: Preview ID

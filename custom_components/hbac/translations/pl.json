@@ -219,6 +219,18 @@
           "name": "Plik XML"
         }
       }
+    },
+    "add_single": {
+      "name": "Dodaj tę recepturę do nowego sterownika",
+      "description": "Dodaj tę recepturę do nowego sterownika",
+      "fields": {
+        "entry_id": {
+          "name": "HBAC"
+        },
+        "preview_id": {
+          "name": "ID podglądu"
+        }
+      }
     }
   },
   "exceptions": {

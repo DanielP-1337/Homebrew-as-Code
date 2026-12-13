@@ -204,5 +204,14 @@
   "runtime.rounded_temp": "Paso {index}: temperatura redondeada de {original} °C a {rounded} °C.",
   "runtime.manual_step": "Paso {index} ({label}): lavado manual; no enviado al equipo.",
   "runtime.choose_roles": "Elija reposo o lavado manual para cada paso.",
-  "runtime.review_expired": "Revisión caducada. Vuelva a cargar la receta."
+  "runtime.review_expired": "Revisión caducada. Vuelva a cargar la receta.",
+  "kit.program": "Maceración inicial a {mash} °C · Hervor de {minutes} min",
+  "kit.ingredients": "{style} · {malts} maltas · {hops} adiciones de lúpulo durante el hervor",
+  "kit.help": "Abra una receta de origen, revise los pasos de maceración y añada la receta. El kit le asigna un ID nuevo. HBAC comprueba la receta guardada y la lista de recetas existentes.",
+  "kit.add": "Añadir esta receta al kit de actualización",
+  "kit.confirmed": "Se verificó «{name}» en el equipo. El número de recetas pasó de {before} a {after}.",
+  "kit.submitting": "Añadiendo «{name}».",
+  "kit.already_exists": "«{name}» ya existe en el kit.",
+  "kit.rejected": "El kit rechazó la creación de «{name}».",
+  "kit.outcome_unknown": "No se pudo verificar la creación de «{name}». Compruebe la lista de recetas en el controlador."
 }

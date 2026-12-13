@@ -219,6 +219,18 @@
           "name": "XML-bestand"
         }
       }
+    },
+    "add_single": {
+      "name": "Dit recept aan de upgradekit toevoegen",
+      "description": "Dit recept aan de upgradekit toevoegen",
+      "fields": {
+        "entry_id": {
+          "name": "HBAC"
+        },
+        "preview_id": {
+          "name": "Voorbeeld-ID"
+        }
+      }
     }
   },
   "exceptions": {

@@ -219,6 +219,18 @@
           "name": "Archivo XML"
         }
       }
+    },
+    "add_single": {
+      "name": "Añadir esta receta al kit de actualización",
+      "description": "Añadir esta receta al kit de actualización",
+      "fields": {
+        "entry_id": {
+          "name": "HBAC"
+        },
+        "preview_id": {
+          "name": "ID de vista previa"
+        }
+      }
     }
   },
   "exceptions": {

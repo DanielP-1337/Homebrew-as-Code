@@ -9,9 +9,19 @@ Add more languages with JSON files. [Translation guide](I18N.md) ·
 
 Fetch Brewfather recipes/batch snapshots or Brewer’s Friend recipes through REST,
 or import BeerXML using a browser file upload or an HA handoff folder. Review the
-converted Braumeister program, arrange up to nine device slots from any source,
-and upload through the generic Bridge actions. Cloud accounts are optional.
+converted Braumeister program before sending it to the selected controller.
+Cloud accounts are optional. The touchscreen Upgrade Kit supports adding one
+recipe at a time. The classic Braumeister supports uploading a list of up to nine
+slots through the Bridge.
 [New source setup and BeerXML limits](SOURCES.md).
+
+### Add one recipe to a touchscreen Upgrade Kit
+
+1. Configure the kit in the **Speidel Braumeister** integration using **Local touchscreen Upgrade-Kit**. Install versions of Speidel and HBAC that include the local kit actions. Home Assistant communicates directly with the controller over HTTPS.
+2. In **Settings → Devices & services**, add an HBAC entry and select the kit as its target. If you have multiple HBAC entries, set `entry_id` on each `custom:hbac-card` to the corresponding **HBAC** configuration entry ID.
+3. Open a source recipe on the kit's HBAC card, review the mash steps, and select **Add this recipe to the Upgrade-Kit**. A confirmed transfer shows the recipe name and the device recipe count before and after the upload.
+
+The kit assigns a new ID. HBAC reports a duplicate name as already present. If the result is uncertain, check **My recipes** on the controller before trying again. A physical controller running firmware **2.0.4-rc.0** accepted one recipe through this workflow and retained its existing recipes.
 
 **Test beta:** Add `https://github.com/DanielP-1337/Homebrew-as-Code` in HACS under
 **Custom repositories → Integration**, enable beta versions and download
@@ -22,8 +32,9 @@ Add the **HBAC** integration under Devices & services.
 [Installation and dashboard setup (Deutsch)](HBAC-HA.de.md) ·
 [Validation and limitations](VALIDATION-HA.md)
 
-The matching Speidel integration and Bridge with PR #30 actions are required.
-Every upload replaces all device recipes. A user-operated Beta 1 test successfully
+The classic slot-list workflow requires the matching Speidel integration and Bridge
+with PR #30 actions. Uploading a slot list replaces all device recipes on that
+controller. A user-operated Beta 1 test successfully
 transferred two Brewfather recipes with matching content readback. The 0.4.0-beta.2 localization was subsequently accepted in the live HA dashboard.
 The user also confirmed local BeerXML upload and, with 0.5.0-beta.3, successful
 Brewer’s Friend conversion/upload. Southern Tier is visible in HA and MySpeidel
